@@ -1,26 +1,131 @@
 @import "tailwindcss";
+@import "../styles/site.css" layer(components);
+@import "../styles/pages.css" layer(components);
+
+@theme static {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-inter-tight), var(--font-inter), sans-serif;
+
+  /* Brand */
+  --color-brand: #0065ff;
+  --color-brand-dark: #0052cc;
+  --color-brand-line: #8bb8ff;
+  --color-brand-soft: #e9f2ff;
+  --color-brand-faint: #f1f6ff;
+  --color-navy: #0a1a38;
+  --color-sidebar: #172b4d;
+  --color-on-navy: #c9d5ea;
+  --color-beam: #2a4678;
+  --color-beam-lit: #57a0ff;
+  --color-focus: #4c9aff;
+
+  /* Text */
+  --color-ink: #0b1b36;
+  --color-prose: #253858;
+  --color-body: #42526e;
+  --color-muted: #5e6c84;
+  --color-faint: #97a0af;
+
+  /* Surfaces and lines */
+  --color-surface: #f6f8fc;
+  --color-line-soft: #eef1f6;
+  --color-line: #e2e7f0;
+  --color-line-strong: #d9e0eb;
+  --color-control: #c4cedd;
+  --color-field: #8993a4;
+
+  /* Verification statuses, the same as in the client portal */
+  --color-cleared: #006644;
+  --color-cleared-soft: #e3fcef;
+  --color-progress: #0747a6;
+  --color-progress-soft: #deebff;
+  --color-insufficient: #7a3e00;
+  --color-insufficient-soft: #ffefd1;
+  --color-discrepancy: #bf2600;
+  --color-discrepancy-soft: #ffebe6;
+  --color-discrepancy-faint: #fff4f1;
+  --color-note: #fff4e0;
+  --color-note-ink: #5c3300;
+
+  /* One colour for each check */
+  --color-identity: #0052cc;
+  --color-identity-soft: #e9f2ff;
+  --color-education: #5243aa;
+  --color-education-soft: #f0edff;
+  --color-employment: #006644;
+  --color-employment-soft: #e3fcef;
+  --color-address: #00708a;
+  --color-address-soft: #e6fcff;
+  --color-court: #344563;
+  --color-court-soft: #eceef3;
+  --color-police: #bf2600;
+  --color-police-soft: #ffeee9;
+  --color-reference: #8a4b00;
+  --color-reference-soft: #fff4e0;
+  --color-document: #a3246d;
+  --color-document-soft: #ffeaf6;
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gradient-brand: linear-gradient(115deg, #0a3fd0, var(--color-brand) 50%, #28a0ff);
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-padding-top: 96px;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font: 400 16px/1.55 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  button,
+  summary {
+    cursor: pointer;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  svg {
+    flex: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .desktop-only {
+    display: flex;
+  }
+
+  .mobile-only {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .desktop-only {
+      display: none;
+    }
+
+    .mobile-only {
+      display: inline-flex;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

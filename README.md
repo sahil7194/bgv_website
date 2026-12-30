@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BGV website
 
-## Getting Started
-
-First, run the development server:
+The public website for BGV: 27 pages, built with Next.js.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Before launch
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Company details.** Replace every `[BRACKET]` in `lib/company.ts`. A few more sit in `content/legal.tsx`, and each article in `content/posts.tsx` needs an author and a date.
+2. **Settings.** Set these where the site is hosted, or in `.env.local` on your computer.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Name | What it does |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | The public address, such as `https://www.example.com`. Until it is set, search engines are told to stay out. Needed when the site is built. |
+| `NEXT_PUBLIC_SIGN_IN_URL` | The client portal. The Sign in link stays hidden until it is set. Needed when the site is built. |
+| `DEMO_REQUEST_URL` | Where demo requests are sent, as a JSON `POST`. Until it is set, the form tells people it could not send. |
 
-## Learn More
+## Where things are
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Folder | What is in it |
+|---|---|
+| `app/` | One folder for each page, plus `sitemap.ts`, `robots.ts` and the sharing pictures in `og/` |
+| `lib/pages.ts` | The title, description and address of every page. A page listed here appears in the sitemap. |
+| `lib/check-pages.ts`, `lib/solutions.ts`, `lib/questions.ts` | Page text |
+| `content/` | Articles and legal pages |
+| `components/` | Shared pieces. `components/home/` is only for Home. |
+| `app/globals.css` | Colours and fonts. The rest of the styling is in `styles/`. |
